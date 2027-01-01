@@ -1,0 +1,287 @@
+//@version=5
+indicator(title="Stan Weinstein Stage Analysis", shorttitle="SW Stage", overlay=true, max_lines_count=50, max_labels_count=10)
+
+// ============================================================
+// ── SECTION 1: USER INPUTS（參數設定）
+// ============================================================
+
+// SMA 週期：溫斯坦原版使用 30 週均線（日線約 150 根）
+smaLen = input.int(30, title="SMA 週期（預設 30）", minval=5, maxval=200, group="核心設定")
+
+// 在日線或盤中圖表時，可選擇是否抓取真正的週線 30SMA
+useWeeklyTF = input.bool(false, title="使用真實週線 SMA（多週期 MTF）", group="核心設定")
+
+// 收縮區間偵測視窗
+contractionLen   = input.int(15,     title="收縮偵測視窗（K 線數）", minval=5, maxval=50, group="收縮設定")
+contractionRatio = input.float(0.85, title="收縮區間比例門檻", minval=0.4, maxval=0.98, step=0.01, group="收縮設定")
+
+// 強勢 Stage 2 門檻（價格高於均線的百分比）
+strongStage2Pct = input.float(8.0, title="強勢 Stage 2 門檻（%）", minval=1.0, maxval=30.0, step=0.5, group="核心設定")
+
+// 均線斜率回看期數
+slopeLookback = input.int(4, title="SMA 斜率回看期數", minval=1, maxval=20, group="核心設定")
+
+// 突破／跌破訊號的成交量確認
+useVolFilter      = input.bool(true,  title="啟用收縮突破成交量確認",   group="訊號與警報")
+requireVolOnTrans = input.bool(false, title="階段轉換警報需成交量確認", group="訊號與警報")
+volLen            = input.int(20,     title="成交量均線週期",           minval=5, maxval=100, group="訊號與警報")
+volMult           = input.float(1.5,  title="突破成交量倍數",           minval=1.0, maxval=5.0, step=0.1, group="訊號與警報")
+
+// 顯示開關
+showBgColor         = input.bool(true, title="顯示階段背景色",                    group="顯示設定")
+showContLines       = input.bool(true, title="顯示收縮區間線",                    group="顯示設定")
+showTransitionMarks = input.bool(true, title="顯示階段轉換標記 (S1→S2 / S3→S4)", group="顯示設定")
+showStageLbl        = input.bool(true, title="顯示階段浮水印標籤",                group="顯示設定")
+showSMA             = input.bool(true, title="顯示 30W SMA 均線",                 group="顯示設定")
+showTable           = input.bool(true, title="顯示資訊統計表",                    group="顯示設定")
+
+// ============================================================
+// ── SECTION 2: 30-WEEK SMA CALCULATION（均線計算）
+// ============================================================
+
+localSMA = ta.sma(close, smaLen)
+mtfSMA   = request.security(syminfo.tickerid, "W", ta.sma(close, smaLen), lookahead=barmerge.lookahead_off)
+sma30    = useWeeklyTF ? mtfSMA : localSMA
+
+plot(showSMA ? sma30 : na, title="30W SMA", color=color.new(color.orange, 0), linewidth=2)
+
+// ============================================================
+// ── SECTION 3: SMA SLOPE DETECTION（均線斜率偵測）
+// ============================================================
+
+prevSMA    = sma30[slopeLookback]
+validSlope = not na(sma30) and not na(prevSMA) and prevSMA != 0
+smaSlope   = validSlope ? (sma30 - prevSMA) / prevSMA * 100.0 : na
+
+slopeRisingThresh  =  0.5
+slopeFallingThresh = -0.5
+
+isSlopeRising  = validSlope and smaSlope > slopeRisingThresh
+isSlopeFalling = validSlope and smaSlope < slopeFallingThresh
+isSlopeFlat    = validSlope and not isSlopeRising and not isSlopeFalling
+
+// ============================================================
+// ── SECTION 4: PRICE POSITION RELATIVE TO SMA（價格相對均線位置）
+// ============================================================
+
+validSMA      = not na(sma30) and sma30 != 0
+priceAboveSMA = validSMA and close > sma30
+priceBelowSMA = validSMA and close < sma30
+distFromSMA   = validSMA ? (close - sma30) / sma30 * 100.0 : na
+
+// ============================================================
+// ── SECTION 5: STAGE CLASSIFICATION（狀態機階段判定）
+// ============================================================
+
+// 階段代碼：0 = 未定義, 1 = 第 1 階段（築底）, 2 = 第 2 階段（上升）, 3 = 第 3 階段（做頭）, 4 = 第 4 階段（下跌）
+var int stage = 0
+var int prevTrendStage = 0
+
+if validSMA
+    if stage == 2 or stage == 4
+        prevTrendStage := stage
+
+    // 主要趨勢狀態
+    if isSlopeFalling and priceBelowSMA
+        stage := 4
+    else if isSlopeRising and priceAboveSMA
+        stage := 2
+    else if isSlopeFlat or not validSlope
+        if prevTrendStage == 2 or (stage == 2 and not isSlopeRising)
+            stage := 3
+        else if prevTrendStage == 4 or (stage == 4 and not isSlopeFalling) or stage == 0
+            stage := 1
+        else if stage == 3 and close < sma30 * 0.90 and not isSlopeRising
+            stage := 1
+    else
+        if priceAboveSMA and not isSlopeFalling and stage == 1
+            stage := 2
+        else if priceBelowSMA and not isSlopeRising and stage == 3
+            stage := 4
+
+isStage1       = stage == 1
+isStage2       = stage == 2
+isStage3       = stage == 3
+isStage4       = stage == 4
+isStage2Strong = isStage2 and not na(distFromSMA) and distFromSMA > strongStage2Pct
+
+// ============================================================
+// ── SECTION 6: BACKGROUND COLOR CODING（背景顏色）
+// ============================================================
+
+bgStage1  = color.new(color.gray,   75)
+bgStage2  = color.new(color.green,  75)
+bgStage2S = color.new(#006400,     65)
+bgStage3  = color.new(color.orange, 70)
+bgStage4  = color.new(color.red,    75)
+
+bgColor = isStage4       ? bgStage4  :
+          isStage2Strong ? bgStage2S :
+          isStage2       ? bgStage2  :
+          isStage3       ? bgStage3  :
+          isStage1       ? bgStage1  :
+          na
+
+bgcolor(showBgColor ? bgColor : na, title="Stage Background")
+
+// ============================================================
+// ── SECTION 7: STAGE LABEL（單一更新浮水印標籤）
+// ============================================================
+
+stageStr = isStage4       ? "● 第 4 階段 — 下跌"     :
+           isStage2Strong ? "● 第 2 階段 — 強勢上升" :
+           isStage2       ? "● 第 2 階段 — 上升"     :
+           isStage3       ? "● 第 3 階段 — 做頭"     :
+           isStage1       ? "● 第 1 階段 — 築底"     :
+           "● 階段 — 未定義"
+
+lblColor = isStage4       ? color.red             :
+           isStage2Strong ? color.new(#006400, 0) :
+           isStage2       ? color.green           :
+           isStage3       ? color.orange          :
+           isStage1       ? color.gray            :
+           color.white
+
+var label stageLbl = na
+
+if showStageLbl and barstate.islast
+    slopeTxt = na(smaSlope)    ? "n/a" : str.tostring(smaSlope, "#.##") + "%"
+    distTxt  = na(distFromSMA) ? "n/a" : str.tostring(distFromSMA, "#.##") + "%"
+    tip = "Stan Weinstein 階段分析\nSMA 斜率: " + slopeTxt + "\n距均線幅度: " + distTxt
+    if na(stageLbl)
+        stageLbl := label.new(bar_index, high * 1.01, stageStr, color=lblColor, textcolor=color.white, style=label.style_label_left, size=size.normal, tooltip=tip)
+    else
+        label.set_xy(stageLbl, bar_index, high * 1.01)
+        label.set_text(stageLbl, stageStr)
+        label.set_color(stageLbl, lblColor)
+        label.set_tooltip(stageLbl, tip)
+else if not showStageLbl and not na(stageLbl)
+    label.delete(stageLbl)
+    stageLbl := na
+
+// ============================================================
+// ── SECTION 8: CONTRACTION ZONE DETECTION（收縮區間偵測與清理）
+// ============================================================
+
+rollingHigh  = ta.highest(high, contractionLen)
+rollingLow   = ta.lowest(low, contractionLen)
+rollingRange = rollingHigh - rollingLow
+
+priorHigh  = ta.highest(high, contractionLen)[contractionLen]
+priorLow   = ta.lowest(low, contractionLen)[contractionLen]
+priorRange = priorHigh - priorLow
+
+validPrior    = not na(priorRange) and priorRange > 0
+isContracting = validPrior and (rollingRange < priorRange * contractionRatio)
+
+var line contractionHigh = na
+var line contractionLow  = na
+
+if showContLines and isContracting
+    x1 = math.max(0, bar_index - contractionLen)
+    if na(contractionHigh)
+        contractionHigh := line.new(x1, rollingHigh, bar_index, rollingHigh, color=color.new(color.blue, 10), width=1, style=line.style_dotted)
+        contractionLow  := line.new(x1, rollingLow,  bar_index, rollingLow,  color=color.new(color.blue, 10), width=1, style=line.style_dotted)
+    else
+        line.set_xy1(contractionHigh, x1, rollingHigh)
+        line.set_xy2(contractionHigh, bar_index, rollingHigh)
+        line.set_xy1(contractionLow,  x1, rollingLow)
+        line.set_xy2(contractionLow,  bar_index, rollingLow)
+else
+    if not na(contractionHigh)
+        line.delete(contractionHigh)
+        contractionHigh := na
+    if not na(contractionLow)
+        line.delete(contractionLow)
+        contractionLow := na
+
+// ============================================================
+// ── SECTION 9: CONTRACTION ZONE SHADING（收縮區間底色）
+// ============================================================
+
+contractionBg = color.new(color.blue, 90)
+bgcolor(showContLines and isContracting ? contractionBg : na, title="Contraction Zone")
+
+// ============================================================
+// ── SECTION 10: BREAKOUT SIGNALS, STAGE TRANSITIONS, WEBHOOK JSON & INFO TABLE
+// ============================================================
+
+volSMA     = ta.sma(volume, volLen)
+volOK      = not useVolFilter      or (not na(volSMA) and volSMA > 0 and volume > volSMA * volMult)
+transVolOK = not requireVolOnTrans or (not na(volSMA) and volSMA > 0 and volume > volSMA * volMult)
+
+// ── 收縮區間突破／跌破
+contractionBreakout  = isContracting[1] and not isContracting and close > rollingHigh[1] and priceAboveSMA and not isSlopeFalling and volOK
+contractionBreakdown = isContracting[1] and not isContracting and close < rollingLow[1]  and priceBelowSMA and not isSlopeRising  and volOK
+
+// ── 階段轉換：S1 → S2 突破、S3 → S4 跌破
+stage1To2 = stage[1] == 1 and stage == 2 and transVolOK
+stage3To4 = stage[1] == 3 and stage == 4 and transVolOK
+
+// 圖表標記：收縮突破／跌破
+plotshape(contractionBreakout,  title="Breakout from Contraction",   style=shape.triangleup,   location=location.belowbar, color=color.lime, size=size.small, text="BO")
+plotshape(contractionBreakdown, title="Breakdown from Contraction", style=shape.triangledown, location=location.abovebar, color=color.red,  size=size.small, text="BD")
+
+// 圖表標記：階段轉換 S1→S2 / S3→S4
+plotshape(showTransitionMarks and stage1To2, title="Stage 1 to 2 Transition", style=shape.labelup,   location=location.belowbar, color=color.new(color.green, 0), textcolor=color.white, size=size.tiny, text="S1→S2")
+plotshape(showTransitionMarks and stage3To4, title="Stage 3 to 4 Transition", style=shape.labeldown, location=location.abovebar, color=color.new(color.red,   0), textcolor=color.white, size=size.tiny, text="S3→S4")
+
+// ── 階段文字對照（供 Webhook Payload 使用）
+stageCodeStr = stage == 4 ? "STAGE_4" :
+               stage == 3 ? "STAGE_3" :
+               stage == 2 ? "STAGE_2" :
+               stage == 1 ? "STAGE_1" : "UNDEFINED"
+
+prevStageCodeStr = stage[1] == 4 ? "STAGE_4" :
+                   stage[1] == 3 ? "STAGE_3" :
+                   stage[1] == 2 ? "STAGE_2" :
+                   stage[1] == 1 ? "STAGE_1" : "UNDEFINED"
+
+closeStr = str.tostring(close, format.mintick)
+smaStr   = validSMA            ? str.tostring(sma30, format.mintick) : "null"
+slopeStr = validSlope          ? str.tostring(smaSlope, "#.##") : "null"
+distStr  = not na(distFromSMA) ? str.tostring(distFromSMA, "#.##") : "null"
+
+// ── TradingView 警報條件（Webhook JSON 格式）
+alertcondition(
+  contractionBreakout,
+  title   = "Stage 2 Contraction Breakout (JSON)",
+  message = '{"source":"sw_stage","event":"CONTRACTION_BREAKOUT","ticker":"{{ticker}}","interval":"{{interval}}","time":"{{time}}","prev_stage":"' + prevStageCodeStr + '","stage":"' + stageCodeStr + '","close":' + closeStr + ',"sma30":' + smaStr + ',"sma_slope_pct":' + slopeStr + ',"dist_from_sma_pct":' + distStr + ',"volume":' + str.tostring(volume) + '}'
+)
+
+alertcondition(
+  contractionBreakdown,
+  title   = "Stage 4 Contraction Breakdown (JSON)",
+  message = '{"source":"sw_stage","event":"CONTRACTION_BREAKDOWN","ticker":"{{ticker}}","interval":"{{interval}}","time":"{{time}}","prev_stage":"' + prevStageCodeStr + '","stage":"' + stageCodeStr + '","close":' + closeStr + ',"sma30":' + smaStr + ',"sma_slope_pct":' + slopeStr + ',"dist_from_sma_pct":' + distStr + ',"volume":' + str.tostring(volume) + '}'
+)
+
+alertcondition(
+  stage1To2,
+  title   = "Stage 1 → Stage 2 Breakout (JSON)",
+  message = '{"source":"sw_stage","event":"STAGE_1_TO_2","ticker":"{{ticker}}","interval":"{{interval}}","time":"{{time}}","prev_stage":"' + prevStageCodeStr + '","stage":"' + stageCodeStr + '","transition":"S1->S2","close":' + closeStr + ',"sma30":' + smaStr + ',"sma_slope_pct":' + slopeStr + ',"dist_from_sma_pct":' + distStr + ',"volume":' + str.tostring(volume) + '}'
+)
+
+alertcondition(
+  stage3To4,
+  title   = "Stage 3 → Stage 4 Breakdown (JSON)",
+  message = '{"source":"sw_stage","event":"STAGE_3_TO_4","ticker":"{{ticker}}","interval":"{{interval}}","time":"{{time}}","prev_stage":"' + prevStageCodeStr + '","stage":"' + stageCodeStr + '","transition":"S3->S4","close":' + closeStr + ',"sma30":' + smaStr + ',"sma_slope_pct":' + slopeStr + ',"dist_from_sma_pct":' + distStr + ',"volume":' + str.tostring(volume) + '}'
+)
+
+// ── 資訊統計表
+var table infoTable = table.new(position.bottom_right, 2, 5, bgcolor=color.new(color.black, 60), border_color=color.new(color.white, 50), border_width=1)
+
+if showTable and barstate.islast
+    smaTxt   = validSMA            ? str.tostring(math.round(sma30, 2)) : "n/a"
+    slopeTxt = validSlope          ? str.tostring(smaSlope, "#.##") + "%" : "n/a"
+    distTxt  = not na(distFromSMA) ? str.tostring(distFromSMA, "#.##") + "%" : "n/a"
+
+    table.cell(infoTable, 0, 0, "指標",       text_color=color.white, text_size=size.small, bgcolor=color.new(color.gray, 40))
+    table.cell(infoTable, 1, 0, "數值",       text_color=color.white, text_size=size.small, bgcolor=color.new(color.gray, 40))
+    table.cell(infoTable, 0, 1, "目前階段",   text_color=color.white, text_size=size.small)
+    table.cell(infoTable, 1, 1, stageStr,     text_color=lblColor,    text_size=size.small)
+    table.cell(infoTable, 0, 2, "30W SMA",    text_color=color.white, text_size=size.small)
+    table.cell(infoTable, 1, 2, smaTxt,       text_color=color.orange, text_size=size.small)
+    table.cell(infoTable, 0, 3, "SMA 斜率 %", text_color=color.white, text_size=size.small)
+    table.cell(infoTable, 1, 3, slopeTxt,     text_color=isSlopeRising ? color.green : isSlopeFalling ? color.red : color.gray, text_size=size.small)
+    table.cell(infoTable, 0, 4, "距均線幅度", text_color=color.white, text_size=size.small)
+    table.cell(infoTable, 1, 4, distTxt,      text_color=not na(distFromSMA) and distFromSMA > 0 ? color.green : color.red, text_size=size.small)
