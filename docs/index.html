@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SW Stage Analysis — HSBIO Watchlist</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem; line-height: 1.5; }
+    input { padding: 0.5rem; width: 100%; max-width: 360px; margin-bottom: 1rem; }
+    table { border-collapse: collapse; width: 100%; max-width: 900px; }
+    th, td { border: 1px solid #ddd; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #f5f5f5; }
+  </style>
+</head>
+<body>
+  <h1>Stan Weinstein Stage Analysis — HSBIO 成份股</h1>
+  <p id="meta">載入中...</p>
+  <input id="search" type="search" placeholder="搜尋代碼或名稱（例如 02563、百濟）" />
+  <table>
+    <thead>
+      <tr>
+        <th>5碼</th>
+        <th>Yahoo Ticker</th>
+        <th>名稱</th>
+        <th>板塊</th>
+        <th>權重 (%)</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script>
+    let items = [];
+    const rowsEl = document.getElementById("rows");
+    const metaEl = document.getElementById("meta");
+    const searchEl = document.getElementById("search");
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = items.filter(c =>
+        (c.code_5 || "").toLowerCase().includes(q) ||
+        (c.yf_ticker || "").toLowerCase().includes(q) ||
+        (c.name || "").toLowerCase().includes(q)
+      );
+      rowsEl.innerHTML = filtered.map(c => `
+        <tr>
+          <td>${c.code_5 ?? ""}</td>
+          <td>${c.yf_ticker ?? ""}</td>
+          <td>${c.name ?? ""}</td>
+          <td>${c.sector ?? ""}</td>
+          <td>${c.weight_pct ?? "—"}</td>
+        </tr>
+      `).join("");
+    }
+
+    fetch("../data/hsbio_constituents.json")
+      .then(r => r.json())
+      .then(data => {
+        items = data.constituents || [];
+        metaEl.textContent = `${data.index_name}（基準日：${data.as_of}，共 ${items.length} 檔）`;
+        render();
+      })
+      .catch(() => {
+        metaEl.textContent = "無法讀取 ../data/hsbio_constituents.json（請透過本機伺服器或 GitHub Pages 開啟）";
+      });
+
+    searchEl.addEventListener("input", render);
+  </script>
+</body>
+</html>
