@@ -4,7 +4,6 @@ from datetime import datetime
 import pandas as pd
 import yfinance as yf
 
-# 完全對齊 TradingView SW Stage 預設參數
 SMA_LEN = 30
 CONTRACTION_LEN = 15
 CONTRACTION_RATIO = 0.85
@@ -15,15 +14,29 @@ VOL_MULT = 1.5
 SLOPE_RISING = 0.5
 SLOPE_FALLING = -0.5
 
-# 時間週期對齊：截圖為 1D，若想看週線改為 "1wk"
 INTERVAL = "1d"
 PERIOD = "1y"
 
+ROBOTICS_CODES = [
+    "03952","02590","02432","09880","00179","01651","02050","02692","00558","01286",
+    "02525","00992","00068","02018","06600","01478","06810","01316","01415","00425",
+    "02382","06088","09660","01810","02533","02498","00285","06682","00175","02015",
+    "00697","01211","01157","00020","01882","09868","02252","02121","02675","03275",
+    "00631","01392"
+]
+
+INSURANCE_CODES = [
+    "00376","06060","02672","06963","01828","01339","00966","02328","02378","02318",
+    "02628","00662","01471","02601","01299","81299","82318","02621","01336","01508",
+    "00945","00222"
+]
+
+def to_yf_ticker(code_5: str) -> str:
+    return f"{code_5[-4:]}.HK"
 
 def calc_sw_stage(df: pd.DataFrame) -> dict | None:
     if df is None or len(df) < SMA_LEN + SLOPE_LOOKBACK + 5:
         return None
-
     close = df["Close"].astype(float)
     high = df["High"].astype(float)
     low = df["Low"].astype(float)
@@ -47,7 +60,6 @@ def calc_sw_stage(df: pd.DataFrame) -> dict | None:
         s = sma30.iloc[i]
         ps = sma30.iloc[i - SLOPE_LOOKBACK] if i >= SLOPE_LOOKBACK else float("nan")
         c = close.iloc[i]
-
         valid_sma = pd.notna(s) and s != 0
         valid_slope = valid_sma and pd.notna(ps) and ps != 0
         slope = ((s - ps) / ps * 100.0) if valid_slope else None
@@ -94,7 +106,6 @@ def calc_sw_stage(df: pd.DataFrame) -> dict | None:
                 last_signal = "S1→S2"
             elif prev_stage == 3 and stage == 4:
                 last_signal = "S3→S4"
-
         prev_contracting = contracting
 
     last_close = float(close.iloc[-1])
@@ -109,7 +120,6 @@ def calc_sw_stage(df: pd.DataFrame) -> dict | None:
         2: "第 2 階段 — 強勢上升" if (dist_pct is not None and dist_pct > STRONG_STAGE2_PCT) else "第 2 階段 — 上升",
         1: "第 1 階段 — 築底",
     }
-
     return {
         "close": round(last_close, 3),
         "stage": stage,
@@ -120,15 +130,18 @@ def calc_sw_stage(df: pd.DataFrame) -> dict | None:
         "signal": last_signal,
     }
 
-
 def main():
-    hsbio = json.loads(Path("docs/hsbio_constituents.json").read_text(encoding="utf-8"))
-    tickers = sorted({c["yf_ticker"] for c in hsbio.get("constituents", [])})
+    hsbio_path = Path("docs/hsbio_constituents.json")
+    if not hsbio_path.exists():
+        hsbio_path = Path("hsbio_constituents.json")
+    hsbio = json.loads(hsbio_path.read_text(encoding="utf-8"))
+    hsbio_tickers = [c["yf_ticker"] for c in hsbio.get("constituents", [])]
+    all_tickers = sorted(set(hsbio_tickers + [to_yf_ticker(c) for c in ROBOTICS_CODES + INSURANCE_CODES]))
 
     results = {}
-    for t in tickers:
+    for t in all_tickers:
         try:
-            df = yf.download(t, period=PERIOD, interval=INTERVAL, progress=False, auto_adjust=False)
+            df = yf.download(t, period=PERIOD, interval=INTERVAL, progress=False, auto_adjust=True)
             if isinstance(df.columns, pd.MultiIndex):
                 df.columns = df.columns.get_level_values(0)
             res = calc_sw_stage(df)
@@ -140,20 +153,10 @@ def main():
     out = {
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "interval": INTERVAL,
-        "params": {
-            "smaLen": SMA_LEN,
-            "contractionLen": CONTRACTION_LEN,
-            "contractionRatio": CONTRACTION_RATIO,
-            "strongStage2Pct": STRONG_STAGE2_PCT,
-            "slopeLookback": SLOPE_LOOKBACK,
-            "volLen": VOL_LEN,
-            "volMult": VOL_MULT,
-        },
         "data": results,
     }
     Path("docs/sw_stage_data.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {len(results)} tickers to docs/sw_stage_data.json")
-
+    print(f"Saved {len(results)} tickers")
 
 if __name__ == "__main__":
     main()
