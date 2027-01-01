@@ -1,0 +1,11 @@
+{
+  "name": "sw-stage-analysis-pine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TradingView Pine Script v5 indicator for Stan Weinstein Stage Analysis",
+  "scripts": {
+    "lint:md": "markdownlint \"**/*.md\"",
+    "check:json": "node -e \"const fs=require('fs'); for (const f of ['.markdownlint.json','package.json']) JSON.parse(fs.readFileSync(f,'utf8')); console.log('JSON OK');\""
+  },
+  "license": "MIT"
+}
