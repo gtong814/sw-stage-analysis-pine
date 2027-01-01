@@ -1,0 +1,22 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local secrets & env
+.env
+.env.*
+!.env.example
+
+# Node / tooling (if using optional lint scripts)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TradingView / Pine local exports or logs
+*.log
+*.tmp
