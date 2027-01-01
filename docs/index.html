@@ -5,17 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SW Stage Analysis — HSBIO Watchlist</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem; line-height: 1.5; }
-    input { padding: 0.5rem; width: 100%; max-width: 360px; margin-bottom: 1rem; }
-    table { border-collapse: collapse; width: 100%; max-width: 900px; }
-    th, td { border: 1px solid #ddd; padding: 0.5rem 0.75rem; text-align: left; }
-    th { background: #f5f5f5; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      margin: 2rem;
+      line-height: 1.5;
+      color: #1f2937;
+    }
+    .toolbar {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      max-width: 900px;
+    }
+    input, select {
+      padding: 0.5rem 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    input { flex: 1 1 280px; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 900px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #f8fafc; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .muted { color: #64748b; }
   </style>
 </head>
 <body>
   <h1>Stan Weinstein Stage Analysis — HSBIO 成份股</h1>
-  <p id="meta">載入中...</p>
-  <input id="search" type="search" placeholder="搜尋代碼或名稱（例如 02563、百濟）" />
+  <p id="meta" class="muted">載入中...</p>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="搜尋代碼或名稱（例如 02563、百濟、6160.HK）" />
+    <select id="sort" aria-label="排序方式">
+      <option value="weight_desc">權重：高 → 低</option>
+      <option value="code_asc">代碼：升冪</option>
+      <option value="name_asc">名稱：筆畫/字碼</option>
+    </select>
+  </div>
+
   <table>
     <thead>
       <tr>
@@ -23,48 +61,98 @@
         <th>Yahoo Ticker</th>
         <th>名稱</th>
         <th>板塊</th>
-        <th>權重 (%)</th>
+        <th class="num">權重 (%)</th>
       </tr>
     </thead>
     <tbody id="rows"></tbody>
   </table>
 
   <script>
+    const CANDIDATE_URLS = [
+      "../hsbio_constituents.json",
+      "../data/hsbio_constituents.json"
+    ];
+
     let items = [];
     const rowsEl = document.getElementById("rows");
     const metaEl = document.getElementById("meta");
     const searchEl = document.getElementById("search");
+    const sortEl = document.getElementById("sort");
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function sortItems(list, mode) {
+      const copy = [...list];
+      if (mode === "code_asc") {
+        return copy.sort((a, b) => String(a.code_5 || "").localeCompare(String(b.code_5 || "")));
+      }
+      if (mode === "name_asc") {
+        return copy.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "zh-Hant"));
+      }
+      return copy.sort((a, b) => {
+        const wa = typeof a.weight_pct === "number" ? a.weight_pct : -1;
+        const wb = typeof b.weight_pct === "number" ? b.weight_pct : -1;
+        if (wb !== wa) return wb - wa;
+        return String(a.code_5 || "").localeCompare(String(b.code_5 || ""));
+      });
+    }
 
     function render() {
       const q = searchEl.value.trim().toLowerCase();
       const filtered = items.filter(c =>
-        (c.code_5 || "").toLowerCase().includes(q) ||
-        (c.yf_ticker || "").toLowerCase().includes(q) ||
-        (c.name || "").toLowerCase().includes(q)
+        String(c.code_5 || "").toLowerCase().includes(q) ||
+        String(c.yf_ticker || "").toLowerCase().includes(q) ||
+        String(c.name || "").toLowerCase().includes(q) ||
+        String(c.sector || "").toLowerCase().includes(q)
       );
-      rowsEl.innerHTML = filtered.map(c => `
+
+      const sorted = sortItems(filtered, sortEl.value);
+
+      if (!sorted.length) {
+        rowsEl.innerHTML = `<tr><td colspan="5" class="muted">找不到符合的成份股</td></tr>`;
+        return;
+      }
+
+      rowsEl.innerHTML = sorted.map(c => `
         <tr>
-          <td>${c.code_5 ?? ""}</td>
-          <td>${c.yf_ticker ?? ""}</td>
-          <td>${c.name ?? ""}</td>
-          <td>${c.sector ?? ""}</td>
-          <td>${c.weight_pct ?? "—"}</td>
+          <td>${escapeHtml(c.code_5)}</td>
+          <td>${escapeHtml(c.yf_ticker)}</td>
+          <td>${escapeHtml(c.name)}</td>
+          <td>${escapeHtml(c.sector)}</td>
+          <td class="num">${typeof c.weight_pct === "number" ? c.weight_pct.toFixed(2) : "—"}</td>
         </tr>
       `).join("");
     }
 
-    fetch("../data/hsbio_constituents.json")
-      .then(r => r.json())
-      .then(data => {
-        items = data.constituents || [];
-        metaEl.textContent = `${data.index_name}（基準日：${data.as_of}，共 ${items.length} 檔）`;
-        render();
-      })
-      .catch(() => {
-        metaEl.textContent = "無法讀取 ../data/hsbio_constituents.json（請透過本機伺服器或 GitHub Pages 開啟）";
-      });
+    async function loadJson() {
+      let lastErr = null;
+      for (const url of CANDIDATE_URLS) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status} (${url})`);
+          const data = await res.json();
+          items = Array.isArray(data.constituents) ? data.constituents : [];
+          metaEl.textContent = `${data.index_name || "HSBIO"}（基準日：${data.as_of || "—"}，共 ${items.length} 檔，來源：${url}）`;
+          render();
+          return;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      metaEl.textContent = `無法讀取成份股 JSON（${lastErr ? lastErr.message : "未知錯誤"}；請透過本機伺服器或 GitHub Pages 開啟）`;
+      rowsEl.innerHTML = `<tr><td colspan="5" class="muted">資料載入失敗</td></tr>`;
+    }
 
     searchEl.addEventListener("input", render);
+    sortEl.addEventListener("change", render);
+    loadJson();
   </script>
 </body>
 </html>
