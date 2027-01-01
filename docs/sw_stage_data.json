@@ -1,0 +1,825 @@
+{
+  "updated_at": "2027-01-01 03:56",
+  "interval": "1d",
+  "data": {
+    "0020.HK": {
+      "close": 0.935,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 1.005,
+      "slope_pct": -1.87,
+      "dist_pct": -6.98,
+      "signal": ""
+    },
+    "0068.HK": {
+      "close": 2.915,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 3.114,
+      "slope_pct": -1.18,
+      "dist_pct": -6.4,
+      "signal": ""
+    },
+    "0175.HK": {
+      "close": 14.64,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 13.422,
+      "slope_pct": 0.85,
+      "dist_pct": 9.07,
+      "signal": ""
+    },
+    "0179.HK": {
+      "close": 13.85,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 12.524,
+      "slope_pct": 0.77,
+      "dist_pct": 10.59,
+      "signal": ""
+    },
+    "0222.HK": {
+      "close": 3.4,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 2.609,
+      "slope_pct": 4.18,
+      "dist_pct": 30.33,
+      "signal": ""
+    },
+    "0241.HK": {
+      "close": 2.695,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 2.699,
+      "slope_pct": -0.78,
+      "dist_pct": -0.16,
+      "signal": ""
+    },
+    "0285.HK": {
+      "close": 17.93,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 17.994,
+      "slope_pct": -0.88,
+      "dist_pct": -0.35,
+      "signal": ""
+    },
+    "0376.HK": {
+      "close": 1.56,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 1.58,
+      "slope_pct": -2.08,
+      "dist_pct": -1.29,
+      "signal": ""
+    },
+    "0425.HK": {
+      "close": 26.02,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 23.117,
+      "slope_pct": 0.96,
+      "dist_pct": 12.56,
+      "signal": ""
+    },
+    "0512.HK": {
+      "close": 4.36,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 4.156,
+      "slope_pct": 0.04,
+      "dist_pct": 4.9,
+      "signal": ""
+    },
+    "0558.HK": {
+      "close": 0.8,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 0.779,
+      "slope_pct": 0.15,
+      "dist_pct": 2.7,
+      "signal": ""
+    },
+    "0631.HK": {
+      "close": 9.515,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 7.149,
+      "slope_pct": 4.41,
+      "dist_pct": 33.1,
+      "signal": ""
+    },
+    "0662.HK": {
+      "close": 4.5,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 4.342,
+      "slope_pct": 0.67,
+      "dist_pct": 3.64,
+      "signal": ""
+    },
+    "0697.HK": {
+      "close": 1.38,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 1.271,
+      "slope_pct": 2.72,
+      "dist_pct": 8.55,
+      "signal": ""
+    },
+    "0853.HK": {
+      "close": 6.075,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 6.075,
+      "slope_pct": 0.0,
+      "dist_pct": 0.0,
+      "signal": ""
+    },
+    "0867.HK": {
+      "close": 9.285,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 9.156,
+      "slope_pct": -0.96,
+      "dist_pct": 1.41,
+      "signal": ""
+    },
+    "0945.HK": {
+      "close": 318.8,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 322.19,
+      "slope_pct": -0.99,
+      "dist_pct": -1.05,
+      "signal": ""
+    },
+    "0966.HK": {
+      "close": 17.64,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 16.831,
+      "slope_pct": 0.03,
+      "dist_pct": 4.8,
+      "signal": ""
+    },
+    "0992.HK": {
+      "close": 19.43,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 18.195,
+      "slope_pct": 1.76,
+      "dist_pct": 6.79,
+      "signal": ""
+    },
+    "1066.HK": {
+      "close": 3.625,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 3.32,
+      "slope_pct": 1.67,
+      "dist_pct": 9.19,
+      "signal": ""
+    },
+    "1093.HK": {
+      "close": 8.12,
+      "stage": 3,
+      "stage_label": "第 3 階段 — 做頭",
+      "sma30": 8.233,
+      "slope_pct": -0.03,
+      "dist_pct": -1.37,
+      "signal": ""
+    },
+    "1099.HK": {
+      "close": 17.91,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 17.385,
+      "slope_pct": 0.72,
+      "dist_pct": 3.02,
+      "signal": ""
+    },
+    "1157.HK": {
+      "close": 5.705,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 5.319,
+      "slope_pct": 1.12,
+      "dist_pct": 7.26,
+      "signal": ""
+    },
+    "1177.HK": {
+      "close": 6.22,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 5.906,
+      "slope_pct": 1.44,
+      "dist_pct": 5.31,
+      "signal": ""
+    },
+    "1211.HK": {
+      "close": 59.85,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 57.405,
+      "slope_pct": -1.63,
+      "dist_pct": 4.26,
+      "signal": ""
+    },
+    "1286.HK": {
+      "close": 4.52,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 4.671,
+      "slope_pct": -0.75,
+      "dist_pct": -3.23,
+      "signal": ""
+    },
+    "1299.HK": {
+      "close": 73.5,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 73.248,
+      "slope_pct": -0.77,
+      "dist_pct": 0.34,
+      "signal": ""
+    },
+    "1316.HK": {
+      "close": 5.045,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 4.686,
+      "slope_pct": 1.42,
+      "dist_pct": 7.65,
+      "signal": ""
+    },
+    "1336.HK": {
+      "close": 36.84,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 35.117,
+      "slope_pct": -0.05,
+      "dist_pct": 4.91,
+      "signal": ""
+    },
+    "1339.HK": {
+      "close": 5.62,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 5.099,
+      "slope_pct": 1.02,
+      "dist_pct": 10.22,
+      "signal": ""
+    },
+    "1392.HK": {
+      "close": 4.405,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 7.608,
+      "slope_pct": -9.72,
+      "dist_pct": -42.1,
+      "signal": ""
+    },
+    "1415.HK": {
+      "close": 20.38,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 20.282,
+      "slope_pct": -0.97,
+      "dist_pct": 0.48,
+      "signal": ""
+    },
+    "1471.HK": {
+      "close": 8.5,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 8.62,
+      "slope_pct": 0.98,
+      "dist_pct": -1.39,
+      "signal": ""
+    },
+    "1478.HK": {
+      "close": 4.02,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 3.66,
+      "slope_pct": -0.02,
+      "dist_pct": 9.83,
+      "signal": ""
+    },
+    "1508.HK": {
+      "close": 1.2,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 1.148,
+      "slope_pct": 0.12,
+      "dist_pct": 4.54,
+      "signal": ""
+    },
+    "1530.HK": {
+      "close": 13.02,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 13.808,
+      "slope_pct": -0.96,
+      "dist_pct": -5.7,
+      "signal": ""
+    },
+    "1548.HK": {
+      "close": 38.28,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 32.403,
+      "slope_pct": 2.94,
+      "dist_pct": 18.14,
+      "signal": ""
+    },
+    "1651.HK": {
+      "close": 41.3,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 35.853,
+      "slope_pct": 3.54,
+      "dist_pct": 15.19,
+      "signal": ""
+    },
+    "1801.HK": {
+      "close": 82.7,
+      "stage": 3,
+      "stage_label": "第 3 階段 — 做頭",
+      "sma30": 86.172,
+      "slope_pct": -0.38,
+      "dist_pct": -4.03,
+      "signal": ""
+    },
+    "1810.HK": {
+      "close": 24.46,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 25.267,
+      "slope_pct": -2.67,
+      "dist_pct": -3.19,
+      "signal": ""
+    },
+    "1828.HK": {
+      "close": 37.12,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 34.646,
+      "slope_pct": 1.13,
+      "dist_pct": 7.14,
+      "signal": ""
+    },
+    "1882.HK": {
+      "close": 18.22,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 17.432,
+      "slope_pct": 0.43,
+      "dist_pct": 4.52,
+      "signal": ""
+    },
+    "2015.HK": {
+      "close": 48.44,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 45.414,
+      "slope_pct": 0.66,
+      "dist_pct": 6.66,
+      "signal": ""
+    },
+    "2018.HK": {
+      "close": 35.7,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 34.204,
+      "slope_pct": 0.35,
+      "dist_pct": 4.37,
+      "signal": ""
+    },
+    "2050.HK": {
+      "close": 22.5,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 21.28,
+      "slope_pct": 0.22,
+      "dist_pct": 5.73,
+      "signal": ""
+    },
+    "2096.HK": {
+      "close": 9.43,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 10.178,
+      "slope_pct": -1.44,
+      "dist_pct": -7.35,
+      "signal": ""
+    },
+    "2121.HK": {
+      "close": 3.02,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 3.109,
+      "slope_pct": -0.87,
+      "dist_pct": -2.85,
+      "signal": ""
+    },
+    "2228.HK": {
+      "close": 6.365,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 5.002,
+      "slope_pct": 0.57,
+      "dist_pct": 27.25,
+      "signal": ""
+    },
+    "2252.HK": {
+      "close": 21.18,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 21.18,
+      "slope_pct": 0.0,
+      "dist_pct": 0.0,
+      "signal": ""
+    },
+    "2268.HK": {
+      "close": 69.5,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 62.387,
+      "slope_pct": -0.12,
+      "dist_pct": 11.4,
+      "signal": ""
+    },
+    "2269.HK": {
+      "close": 54.4,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 46.539,
+      "slope_pct": 1.8,
+      "dist_pct": 16.89,
+      "signal": ""
+    },
+    "2318.HK": {
+      "close": 52.55,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 51.12,
+      "slope_pct": 0.22,
+      "dist_pct": 2.8,
+      "signal": ""
+    },
+    "2328.HK": {
+      "close": 17.78,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 16.959,
+      "slope_pct": 0.48,
+      "dist_pct": 4.84,
+      "signal": ""
+    },
+    "2359.HK": {
+      "close": 209.0,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 193.17,
+      "slope_pct": 0.85,
+      "dist_pct": 8.19,
+      "signal": ""
+    },
+    "2378.HK": {
+      "close": 95.85,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 95.828,
+      "slope_pct": -0.43,
+      "dist_pct": 0.02,
+      "signal": ""
+    },
+    "2382.HK": {
+      "close": 68.9,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 64.638,
+      "slope_pct": 0.76,
+      "dist_pct": 6.59,
+      "signal": ""
+    },
+    "2432.HK": {
+      "close": 16.39,
+      "stage": 3,
+      "stage_label": "第 3 階段 — 做頭",
+      "sma30": 16.543,
+      "slope_pct": 0.57,
+      "dist_pct": -0.92,
+      "signal": ""
+    },
+    "2498.HK": {
+      "close": 13.92,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 13.437,
+      "slope_pct": -1.14,
+      "dist_pct": 3.6,
+      "signal": ""
+    },
+    "2525.HK": {
+      "close": 17.19,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 14.112,
+      "slope_pct": 3.65,
+      "dist_pct": 21.81,
+      "signal": ""
+    },
+    "2526.HK": {
+      "close": 35.42,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 63.742,
+      "slope_pct": -11.46,
+      "dist_pct": -44.43,
+      "signal": ""
+    },
+    "2533.HK": {
+      "close": 4.46,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 4.993,
+      "slope_pct": -2.67,
+      "dist_pct": -10.67,
+      "signal": ""
+    },
+    "2563.HK": {
+      "close": 5.1,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 3.599,
+      "slope_pct": 2.39,
+      "dist_pct": 41.73,
+      "signal": ""
+    },
+    "2590.HK": {
+      "close": 5.96,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 5.837,
+      "slope_pct": -0.56,
+      "dist_pct": 2.11,
+      "signal": ""
+    },
+    "2601.HK": {
+      "close": 27.56,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 26.508,
+      "slope_pct": 0.11,
+      "dist_pct": 3.97,
+      "signal": ""
+    },
+    "2621.HK": {
+      "close": 1.96,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 2.126,
+      "slope_pct": -2.02,
+      "dist_pct": -7.82,
+      "signal": ""
+    },
+    "2628.HK": {
+      "close": 23.4,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 22.595,
+      "slope_pct": 0.17,
+      "dist_pct": 3.56,
+      "signal": ""
+    },
+    "2672.HK": {
+      "close": 13.31,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 16.521,
+      "slope_pct": -11.89,
+      "dist_pct": -19.43,
+      "signal": ""
+    },
+    "2675.HK": {
+      "close": 21.8,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 24.261,
+      "slope_pct": -2.01,
+      "dist_pct": -10.15,
+      "signal": ""
+    },
+    "2692.HK": {
+      "close": 35.82,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 31.437,
+      "slope_pct": 3.52,
+      "dist_pct": 13.94,
+      "signal": ""
+    },
+    "3320.HK": {
+      "close": 4.885,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 4.538,
+      "slope_pct": 0.93,
+      "dist_pct": 7.64,
+      "signal": ""
+    },
+    "3692.HK": {
+      "close": 32.96,
+      "stage": 3,
+      "stage_label": "第 3 階段 — 做頭",
+      "sma30": 34.143,
+      "slope_pct": -0.38,
+      "dist_pct": -3.47,
+      "signal": ""
+    },
+    "3696.HK": {
+      "close": 29.12,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 31.471,
+      "slope_pct": -3.54,
+      "dist_pct": -7.47,
+      "signal": ""
+    },
+    "3933.HK": {
+      "close": 6.765,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 6.822,
+      "slope_pct": -1.26,
+      "dist_pct": -0.84,
+      "signal": ""
+    },
+    "3952.HK": {
+      "close": 29.9,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 23.731,
+      "slope_pct": 4.67,
+      "dist_pct": 25.99,
+      "signal": ""
+    },
+    "6060.HK": {
+      "close": 8.16,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 8.282,
+      "slope_pct": -1.69,
+      "dist_pct": -1.47,
+      "signal": ""
+    },
+    "6088.HK": {
+      "close": 2.215,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 2.26,
+      "slope_pct": -1.52,
+      "dist_pct": -1.98,
+      "signal": ""
+    },
+    "6160.HK": {
+      "close": 278.4,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 262.46,
+      "slope_pct": 1.33,
+      "dist_pct": 6.07,
+      "signal": ""
+    },
+    "6600.HK": {
+      "close": 13.92,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 31.518,
+      "slope_pct": -8.74,
+      "dist_pct": -55.83,
+      "signal": ""
+    },
+    "6618.HK": {
+      "close": 37.1,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 35.425,
+      "slope_pct": -0.99,
+      "dist_pct": 4.73,
+      "signal": ""
+    },
+    "6682.HK": {
+      "close": 20.38,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 19.706,
+      "slope_pct": 1.08,
+      "dist_pct": 3.42,
+      "signal": "S1→S2"
+    },
+    "6810.HK": {
+      "close": 277.6,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 強勢上升",
+      "sma30": 243.605,
+      "slope_pct": 12.09,
+      "dist_pct": 13.95,
+      "signal": ""
+    },
+    "6855.HK": {
+      "close": 30.92,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 29.741,
+      "slope_pct": 2.19,
+      "dist_pct": 3.96,
+      "signal": ""
+    },
+    "6963.HK": {
+      "close": 3.625,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 3.387,
+      "slope_pct": -0.17,
+      "dist_pct": 7.02,
+      "signal": ""
+    },
+    "6990.HK": {
+      "close": 439.8,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 435.66,
+      "slope_pct": -0.16,
+      "dist_pct": 0.95,
+      "signal": ""
+    },
+    "9606.HK": {
+      "close": 88.9,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 95.683,
+      "slope_pct": -1.13,
+      "dist_pct": -7.09,
+      "signal": ""
+    },
+    "9660.HK": {
+      "close": 3.61,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 3.305,
+      "slope_pct": -0.48,
+      "dist_pct": 9.21,
+      "signal": ""
+    },
+    "9688.HK": {
+      "close": 18.35,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 18.485,
+      "slope_pct": -0.34,
+      "dist_pct": -0.73,
+      "signal": ""
+    },
+    "9868.HK": {
+      "close": 36.5,
+      "stage": 1,
+      "stage_label": "第 1 階段 — 築底",
+      "sma30": 35.234,
+      "slope_pct": -0.46,
+      "dist_pct": 3.59,
+      "signal": ""
+    },
+    "9880.HK": {
+      "close": 68.35,
+      "stage": 3,
+      "stage_label": "第 3 階段 — 做頭",
+      "sma30": 66.482,
+      "slope_pct": 0.18,
+      "dist_pct": 2.81,
+      "signal": ""
+    },
+    "9926.HK": {
+      "close": 78.35,
+      "stage": 2,
+      "stage_label": "第 2 階段 — 上升",
+      "sma30": 76.222,
+      "slope_pct": 1.86,
+      "dist_pct": 2.79,
+      "signal": ""
+    },
+    "9969.HK": {
+      "close": 10.18,
+      "stage": 4,
+      "stage_label": "第 4 階段 — 下跌",
+      "sma30": 10.347,
+      "slope_pct": -1.5,
+      "dist_pct": -1.62,
+      "signal": ""
+    }
+  }
+}
