@@ -45,6 +45,7 @@
     <button class="tab-btn active" data-tab="hsbio">HSBIO 成份股</button>
     <button class="tab-btn" data-tab="robotics">機器人 / AI 生態股</button>
     <button class="tab-btn" data-tab="insurance">保險板塊</button>
+    <button class="tab-btn" data-tab="transport">運輸板塊</button>
   </div>
 
   <div class="toolbar">
@@ -119,17 +120,18 @@
       ["02682","潤利海事","運輸"],["02880","遠港股份","運輸"],["03683","榮豐億控股","運輸"],["06119","天源集團","運輸"],
       ["06123","圓通國際快遞","運輸"],["06936","順豐控股","運輸"],["08020","宏海控股集團","運輸"],["08035","駿高控股","運輸"],
       ["08292","VSING","運輸"],["08430","春能控股","運輸"],["08482","萬勵達","運輸"],["08489","裕程物流","運輸"],
-     ["08502","遠航港口","運輸"],["08620","亞洲速運","運輸"],["09680","如祺出行","運輸"],["03369","秦港股份","運輸"],
-     ["02057","中通快遞 - W","運輸"],["00144","招商局港口","運輸"],["03399","粵運交通","運輸"],["00800","文遠知行 - W","運輸"],
-     ["02409","洲際船務","運輸"],["01848","中國飛機租賃","運輸"]
-];
+      ["08502","遠航港口","運輸"],["08620","亞洲速運","運輸"],["09680","如祺出行","運輸"],["03369","秦港股份","運輸"],
+      ["02057","中通快遞 - W","運輸"],["00144","招商局港口","運輸"],["03399","粵運交通","運輸"],["00800","文遠知行 - W","運輸"],
+      ["02409","洲際船務","運輸"],["01848","中國飛機租賃","運輸"]
+    ];
 
     let activeTab = "hsbio";
     let swData = { updated_at: "", interval: "1d", data: {} };
     let datasets = {
       hsbio: [],
       robotics: ROBOTICS_WATCHLIST.map(([code_5, name, sector]) => ({ code_5, yf_ticker: `${code_5.slice(-4)}.HK`, name, sector, weight_pct: null })),
-      insurance: INSURANCE_WATCHLIST.map(([code_5, name, sector]) => ({ code_5, yf_ticker: `${code_5.slice(-4)}.HK`, name, sector, weight_pct: null }))
+      insurance: INSURANCE_WATCHLIST.map(([code_5, name, sector]) => ({ code_5, yf_ticker: `${code_5.slice(-4)}.HK`, name, sector, weight_pct: null })),
+      transport: TRANSPORT_WATCHLIST.map(([code_5, name, sector]) => ({ code_5, yf_ticker: `${code_5.slice(-4)}.HK`, name, sector, weight_pct: null }))
     };
 
     const rowsEl = document.getElementById("rows");
