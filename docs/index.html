@@ -3,110 +3,63 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SW Stage Analysis — 港股觀察名單</title>
+  <title>SW Stage Analysis — 港股觀察名單（對齊 TradingView）</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f8fafc;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --accent: #0f766e;
-      --accent-soft: #f0fdfa;
-      --up: #15803d;   /* 綠漲 */
-      --down: #b91c1c; /* 紅跌 */
+      --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0; --text: #0f172a; --muted: #64748b;
+      --accent: #0f766e; --accent-soft: #f0fdfa;
+      --s2: #15803d; --s2-bg: #dcfce7;
+      --s4: #b91c1c; --s4-bg: #fee2e2;
+      --s3: #c2410c; --s3-bg: #ffedd5;
+      --s1: #475569; --s1-bg: #e2e8f0;
     }
     * { box-sizing: border-box; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
-      margin: 2rem;
-      line-height: 1.5;
-      color: var(--text);
-      background: var(--bg);
-    }
+    body { font-family: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif; margin: 2rem; color: var(--text); }
     h1 { margin: 0 0 0.25rem; font-size: 1.5rem; }
     .muted { color: var(--muted); font-size: 0.92rem; }
-    .tabs {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin: 1rem 0;
-      max-width: 980px;
-    }
-    .tab-btn {
-      padding: 0.5rem 0.9rem;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-    .tab-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .toolbar {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-      max-width: 980px;
-    }
-    input, select, button.action-btn {
-      padding: 0.5rem 0.7rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      background: #fff;
-      color: var(--text);
-    }
-    input { flex: 1 1 280px; }
+    .tabs, .toolbar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; max-width: 1120px; }
+    .tab-btn { padding: 0.5rem 0.9rem; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; cursor: pointer; }
+    .tab-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    input, select, button.action-btn { padding: 0.5rem 0.7rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; background: #fff; }
+    input { flex: 1 1 260px; }
     button.action-btn { cursor: pointer; background: var(--surface); }
-    button.action-btn:hover { background: #eef2f6; }
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      max-width: 980px;
-      font-size: 0.95rem;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 0.5rem 0.75rem;
-      text-align: left;
-    }
+    table { border-collapse: collapse; width: 100%; max-width: 1120px; font-size: 0.94rem; }
+    th, td { border: 1px solid var(--border); padding: 0.48rem 0.68rem; text-align: left; }
     th { background: var(--surface); }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .badge {
-      display: inline-block;
-      padding: 0.1rem 0.45rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      background: #eef2ff;
-      color: #3730a3;
-      margin-left: 0.35rem;
-    }
+    .pill { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
+    .s2 { color: var(--s2); background: var(--s2-bg); }
+    .s4 { color: var(--s4); background: var(--s4-bg); }
+    .s3 { color: var(--s3); background: var(--s3-bg); }
+    .s1 { color: var(--s1); background: var(--s1-bg); }
+    .pos { color: var(--s2); font-weight: 600; }
+    .neg { color: var(--s4); font-weight: 600; }
+    .sig { font-weight: 700; color: #1d4ed8; }
   </style>
 </head>
 <body>
   <h1>Stan Weinstein Stage Analysis — 港股觀察名單</h1>
   <p id="meta" class="muted">載入中...</p>
 
-  <div class="tabs" role="tablist" aria-label="觀察名單分頁">
-    <button class="tab-btn active" data-tab="hsbio" role="tab" aria-selected="true">HSBIO 成份股</button>
-    <button class="tab-btn" data-tab="robotics" role="tab" aria-selected="false">機器人 / AI 生態股</button>
-    <button class="tab-btn" data-tab="insurance" role="tab" aria-selected="false">保險板塊</button>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="hsbio">HSBIO 成份股</button>
+    <button class="tab-btn" data-tab="robotics">機器人 / AI 生態股</button>
+    <button class="tab-btn" data-tab="insurance">保險板塊</button>
   </div>
 
   <div class="toolbar">
-    <input id="search" type="search" placeholder="搜尋代碼、名稱或板塊（例如 02563、02252、81299、百濟）" />
-    <select id="sort" aria-label="排序方式">
-      <option value="weight_desc">權重：高 → 低（無權重排後）</option>
+    <input id="search" type="search" placeholder="搜尋代碼、名稱或板塊（例如 01177、02563、02252、81299）" />
+    <select id="stageFilter">
+      <option value="all">全部階段</option>
+      <option value="2">第 2 階段（上升）</option>
+      <option value="3">第 3 階段（做頭）</option>
+      <option value="4">第 4 階段（下跌）</option>
+      <option value="1">第 1 階段（築底）</option>
+    </select>
+    <select id="sort">
+      <option value="stage_desc">階段：S2 → S3 → S1 → S4</option>
+      <option value="weight_desc">權重：高 → 低</option>
       <option value="code_asc">代碼：升冪</option>
-      <option value="name_asc">名稱：筆畫/字碼</option>
     </select>
     <button id="exportCsv" class="action-btn" type="button">匯出 CSV</button>
   </div>
@@ -115,266 +68,130 @@
     <thead>
       <tr>
         <th>5碼</th>
-        <th>Yahoo Ticker</th>
         <th>名稱</th>
-        <th>板塊 / 子分類</th>
-        <th class="num">權重 (%)</th>
+        <th>板塊</th>
+        <th class="num">收盤價</th>
+        <th>目前階段</th>
+        <th class="num">30 SMA</th>
+        <th class="num">斜率 %</th>
+        <th class="num">距均線 %</th>
+        <th>訊號</th>
+        <th class="num">權重 %</th>
       </tr>
     </thead>
     <tbody id="rows"></tbody>
   </table>
 
   <script>
-    const CANDIDATE_JSON_URLS = [
-      "./hsbio_constituents.json",
-      "../hsbio_constituents.json",
-      "../data/hsbio_constituents.json"
-    ];
-
-
     const ROBOTICS_WATCHLIST = [
-      ["03952", "來福諧波", "核心零部件"],
-      ["02590", "極智嘉-W", "機械人本體"],
-      ["02432", "越疆", "機械人本體"],
-      ["09880", "優必選", "機械人本體"],
-      ["00179", "德昌電機控股", "核心零部件"],
-      ["01651", "津上機床中國", "工業自動化"],
-      ["02050", "三花智控", "核心零部件"],
-      ["02692", "兆威機電", "核心零部件"],
-      ["00558", "力勁科技", "核心零部件"],
-      ["01286", "鷹普精密", "核心零部件"],
-      ["02525", "禾賽-W", "感測器與視覺"],
-      ["00992", "聯想集團", "跨界生態與巨頭"],
-      ["00068", "群核科技", "AI晶片與算法"],
-      ["02018", "瑞聲科技", "感測器與視覺"],
-      ["06600", "臥安機械人", "機械人本體"],
-      ["01478", "丘鈦科技", "感測器與視覺"],
-      ["06810", "商米科技-W", "AI晶片與算法"],
-      ["01316", "耐世特", "核心零部件"],
-      ["01415", "高偉電子", "感測器與視覺"],
-      ["00425", "敏實集團", "核心零部件"],
-      ["02382", "舜宇光學科技", "感測器與視覺"],
-      ["06088", "鴻騰精密", "感測器與視覺"],
-      ["09660", "地平線機器人-W", "AI晶片與算法"],
-      ["01810", "小米集團-W", "跨界生態與巨頭"],
-      ["02533", "黑芝麻智能", "AI晶片與算法"],
-      ["02498", "速騰聚創", "感測器與視覺"],
-      ["00285", "比亞迪電子", "工業自動化"],
-      ["06682", "第四範式", "AI晶片與算法"],
-      ["00175", "吉利汽車", "跨界生態與巨頭"],
-      ["02015", "理想汽車-W", "跨界生態與巨頭"],
-      ["00697", "首程控股", "跨界生態與巨頭"],
-      ["01211", "比亞迪股份", "跨界生態與巨頭"],
-      ["01157", "中聯重科", "工業自動化"],
-      ["00020", "商湯-W", "AI晶片與算法"],
-      ["01882", "海天國際", "工業自動化"],
-      ["09868", "小鵬汽車-W", "跨界生態與巨頭"],
-      ["02252", "微創機器人-B", "機械人本體"],
-      ["02121", "創新奇智", "AI晶片與算法"],
-      ["02675", "精鋒醫療-B", "機械人本體"],
-      ["03275", "微億智造", "機械人本體"],
-      ["00631", "三一國際", "工業自動化"],
-      ["01392", "海清智元", "AI晶片與算法"]
+      ["03952","來福諧波","核心零部件"],["02590","極智嘉-W","機械人本體"],["02432","越疆","機械人本體"],["09880","優必選","機械人本體"],
+      ["00179","德昌電機控股","核心零部件"],["01651","津上機床中國","工業自動化"],["02050","三花智控","核心零部件"],["02692","兆威機電","核心零部件"],
+      ["00558","力勁科技","核心零部件"],["01286","鷹普精密","核心零部件"],["02525","禾賽-W","感測器與視覺"],["00992","聯想集團","跨界生態與巨頭"],
+      ["00068","群核科技","AI晶片與算法"],["02018","瑞聲科技","感測器與視覺"],["06600","臥安機械人","機械人本體"],["01478","丘鈦科技","感測器與視覺"],
+      ["06810","商米科技-W","AI晶片與算法"],["01316","耐世特","核心零部件"],["01415","高偉電子","感測器與視覺"],["00425","敏實集團","核心零部件"],
+      ["02382","舜宇光學科技","感測器與視覺"],["06088","鴻騰精密","感測器與視覺"],["09660","地平線機器人-W","AI晶片與算法"],["01810","小米集團-W","跨界生態與巨頭"],
+      ["02533","黑芝麻智能","AI晶片與算法"],["02498","速騰聚創","感測器與視覺"],["00285","比亞迪電子","工業自動化"],["06682","第四範式","AI晶片與算法"],
+      ["00175","吉利汽車","跨界生態與巨頭"],["02015","理想汽車-W","跨界生態與巨頭"],["00697","首程控股","跨界生態與巨頭"],["01211","比亞迪股份","跨界生態與巨頭"],
+      ["01157","中聯重科","工業自動化"],["00020","商湯-W","AI晶片與算法"],["01882","海天國際","工業自動化"],["09868","小鵬汽車-W","跨界生態與巨頭"],
+      ["02252","微創機器人-B","機械人本體"],["02121","創新奇智","AI晶片與算法"],["02675","精鋒醫療-B","機械人本體"],["03275","微億智造","機械人本體"],
+      ["00631","三一國際","工業自動化"],["01392","海清智元","AI晶片與算法"]
     ];
-
     const INSURANCE_WATCHLIST = [
-      ["00376", "雲鋒金融", "保險"],
-      ["06060", "眾安在綫", "保險"],
-      ["02672", "白鴿在線", "保險"],
-      ["06963", "陽光保險", "保險"],
-      ["01828", "富衛集團", "保險"],
-      ["01339", "中國人民保險集團", "保險"],
-      ["00966", "中國太平", "保險"],
-      ["02328", "中國財險", "保險"],
-      ["02378", "保誠", "保險"],
-      ["02318", "中國平安", "保險"],
-      ["02628", "中國人壽", "保險"],
-      ["00662", "亞洲金融", "保險"],
-      ["01471", "眾淼控股", "保險"],
-      ["02601", "中國太保", "保險"],
-      ["01299", "友邦保險", "保險"],
-      ["81299", "友邦保險-R", "保險"],
-      ["82318", "中國平安-R", "保險"],
-      ["02621", "手回集團", "保險"],
-      ["01336", "新華保險", "保險"],
-      ["01508", "中國再保險", "保險"],
-      ["00945", "宏利金融-S", "保險"],
-      ["00222", "閩信集團", "保險"]
+      ["00376","雲鋒金融","保險"],["06060","眾安在綫","保險"],["02672","白鴿在線","保險"],["06963","陽光保險","保險"],
+      ["01828","富衛集團","保險"],["01339","中國人民保險集團","保險"],["00966","中國太平","保險"],["02328","中國財險","保險"],
+      ["02378","保誠","保險"],["02318","中國平安","保險"],["02628","中國人壽","保險"],["00662","亞洲金融","保險"],
+      ["01471","眾淼控股","保險"],["02601","中國太保","保險"],["01299","友邦保險","保險"],["81299","友邦保險-R","保險"],
+      ["82318","中國平安-R","保險"],["02621","手回集團","保險"],["01336","新華保險","保險"],["01508","中國再保險","保險"],
+      ["00945","宏利金融-S","保險"],["00222","閩信集團","保險"]
     ];
 
     let activeTab = "hsbio";
-    let hsbioMeta = { index_name: "HSBIO", as_of: "—", source: "" };
+    let swData = { updated_at: "", interval: "1d", data: {} };
     let datasets = {
       hsbio: [],
-      robotics: ROBOTICS_WATCHLIST.map(([code_5, name, sector]) => ({
-        code_5,
-        yf_ticker: `${code_5.slice(-4)}.HK`,
-        name,
-        sector,
-        weight_pct: null
-      })),
-      insurance: INSURANCE_WATCHLIST.map(([code_5, name, sector]) => ({
-        code_5,
-        yf_ticker: `${code_5.slice(-4)}.HK`,
-        name,
-        sector,
-        weight_pct: null
-      }))
+      robotics: ROBOTICS_WATCHLIST.map(([code_5, name, sector]) => ({ code_5, yf_ticker: `${code_5.slice(-4)}.HK`, name, sector, weight_pct: null })),
+      insurance: INSURANCE_WATCHLIST.map(([code_5, name, sector]) => ({ code_5, yf_ticker: `${code_5.slice(-4)}.HK`, name, sector, weight_pct: null }))
     };
 
     const rowsEl = document.getElementById("rows");
     const metaEl = document.getElementById("meta");
     const searchEl = document.getElementById("search");
+    const stageFilterEl = document.getElementById("stageFilter");
     const sortEl = document.getElementById("sort");
-    const exportBtn = document.getElementById("exportCsv");
     const tabButtons = [...document.querySelectorAll(".tab-btn")];
 
-    function escapeHtml(val) {
-      return String(val ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#39;");
-    }
+    const esc = v => String(v ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+    const stageRank = s => ({ 2: 4, 3: 3, 1: 2, 4: 1 }[s] ?? 0);
 
-    function getOverlapGroups(code5) {
-      const groups = [];
-      if (datasets.hsbio.some(x => x.code_5 === code5)) groups.push("HSBIO");
-      if (datasets.robotics.some(x => x.code_5 === code5)) groups.push("機器人");
-      if (datasets.insurance.some(x => x.code_5 === code5)) groups.push("保險");
-      return groups;
-    }
-
-    function sortItems(list, mode) {
-      const copy = [...list];
-      if (mode === "code_asc") {
-        return copy.sort((a, b) => String(a.code_5).localeCompare(String(b.code_5)));
-      }
-      if (mode === "name_asc") {
-        return copy.sort((a, b) => String(a.name).localeCompare(String(b.name), "zh-Hant"));
-      }
-      return copy.sort((a, b) => {
-        const wa = typeof a.weight_pct === "number" ? a.weight_pct : -1;
-        const wb = typeof b.weight_pct === "number" ? b.weight_pct : -1;
-        if (wb !== wa) return wb - wa;
-        return String(a.code_5).localeCompare(String(b.code_5));
-      });
-    }
-
-    function getCurrentFilteredSorted() {
+    function getRows() {
       const q = searchEl.value.trim().toLowerCase();
-      const base = datasets[activeTab] || [];
-      const filtered = base.filter(c =>
-        String(c.code_5 || "").toLowerCase().includes(q) ||
-        String(c.yf_ticker || "").toLowerCase().includes(q) ||
-        String(c.name || "").toLowerCase().includes(q) ||
-        String(c.sector || "").toLowerCase().includes(q)
-      );
-      return sortItems(filtered, sortEl.value);
-    }
-
-    function updateMeta(count) {
-      if (activeTab === "hsbio") {
-        const srcText = hsbioMeta.source ? `，來源：${hsbioMeta.source}` : "";
-        metaEl.textContent = `${hsbioMeta.index_name}（基準日：${hsbioMeta.as_of}，顯示 ${count} / ${datasets.hsbio.length} 檔${srcText}）`;
-      } else if (activeTab === "robotics") {
-        metaEl.textContent = `機器人 / AI 生態股（已移除 02563，顯示 ${count} / ${datasets.robotics.length} 檔）`;
-      } else {
-        metaEl.textContent = `保險板塊（含 81299 / 82318 人民幣櫃台，顯示 ${count} / ${datasets.insurance.length} 檔）`;
-      }
+      const sf = stageFilterEl.value;
+      const merged = (datasets[activeTab] || []).map(c => ({ ...c, ...(swData.data[c.yf_ticker] || {}) }));
+      const filtered = merged.filter(c => {
+        const matchQ = !q || [c.code_5, c.yf_ticker, c.name, c.sector, c.signal].some(x => String(x || "").toLowerCase().includes(q));
+        const matchS = sf === "all" || String(c.stage ?? "") === sf;
+        return matchQ && matchS;
+      });
+      const mode = sortEl.value;
+      return filtered.sort((a, b) => {
+        if (mode === "code_asc") return a.code_5.localeCompare(b.code_5);
+        if (mode === "weight_desc") return (b.weight_pct ?? -1) - (a.weight_pct ?? -1) || a.code_5.localeCompare(b.code_5);
+        return stageRank(b.stage) - stageRank(a.stage) || (b.dist_pct ?? -999) - (a.dist_pct ?? -999);
+      });
     }
 
     function render() {
-      const list = getCurrentFilteredSorted();
-      updateMeta(list.length);
-
-      if (!list.length) {
-        rowsEl.innerHTML = `<tr><td colspan="5" class="muted">找不到符合的標的</td></tr>`;
-        return;
-      }
-
+      const list = getRows();
+      const upd = swData.updated_at ? `｜SW Stage 更新：${swData.updated_at}（${swData.interval}）` : "｜尚未產生 sw_stage_data.json（僅顯示名單）";
+      metaEl.textContent = `顯示 ${list.length} 檔${upd}`;
+      if (!list.length) { rowsEl.innerHTML = `<tr><td colspan="10" class="muted">找不到符合的標的</td></tr>`; return; }
       rowsEl.innerHTML = list.map(c => {
-        const overlaps = getOverlapGroups(c.code_5).filter(g =>
-          (activeTab === "hsbio" && g !== "HSBIO") ||
-          (activeTab === "robotics" && g !== "機器人") ||
-          (activeTab === "insurance" && g !== "保險")
-        );
-        const badges = overlaps.map(g => `<span class="badge">亦在 ${escapeHtml(g)}</span>`).join("");
-        return `
-          <tr>
-            <td>${escapeHtml(c.code_5)}</td>
-            <td>${escapeHtml(c.yf_ticker)}</td>
-            <td>${escapeHtml(c.name)}${badges}</td>
-            <td>${escapeHtml(c.sector)}</td>
-            <td class="num">${typeof c.weight_pct === "number" ? c.weight_pct.toFixed(2) : "—"}</td>
-          </tr>
-        `;
+        const cls = c.stage === 2 ? "s2" : c.stage === 4 ? "s4" : c.stage === 3 ? "s3" : c.stage === 1 ? "s1" : "";
+        const slopeCls = typeof c.slope_pct === "number" ? (c.slope_pct >= 0 ? "pos" : "neg") : "";
+        const distCls = typeof c.dist_pct === "number" ? (c.dist_pct >= 0 ? "pos" : "neg") : "";
+        return `<tr>
+          <td>${esc(c.code_5)}</td>
+          <td>${esc(c.name)}</td>
+          <td>${esc(c.sector)}</td>
+          <td class="num">${typeof c.close === "number" ? c.close.toFixed(3) : "—"}</td>
+          <td>${c.stage_label ? `<span class="pill ${cls}">${esc(c.stage_label)}</span>` : "—"}</td>
+          <td class="num">${typeof c.sma30 === "number" ? c.sma30.toFixed(3) : "—"}</td>
+          <td class="num ${slopeCls}">${typeof c.slope_pct === "number" ? c.slope_pct.toFixed(2) + "%" : "—"}</td>
+          <td class="num ${distCls}">${typeof c.dist_pct === "number" ? c.dist_pct.toFixed(2) + "%" : "—"}</td>
+          <td class="sig">${esc(c.signal || "—")}</td>
+          <td class="num">${typeof c.weight_pct === "number" ? c.weight_pct.toFixed(2) : "—"}</td>
+        </tr>`;
       }).join("");
     }
 
-    function exportCsv() {
-      const list = getCurrentFilteredSorted();
-      const header = ["code_5", "yf_ticker", "name", "sector", "weight_pct"];
-      const lines = [
-        header.join(","),
-        ...list.map(c => [
-          c.code_5,
-          c.yf_ticker,
-          c.name,
-          c.sector,
-          typeof c.weight_pct === "number" ? c.weight_pct.toFixed(2) : ""
-        ].map(v => `"${String(v ?? "").replaceAll('"', '""')}"`).join(","))
-      ];
-      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${activeTab}_watchlist.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    async function loadHsbioJson() {
-      let lastErr = null;
-      for (const url of CANDIDATE_JSON_URLS) {
-        try {
-          const res = await fetch(url, { cache: "no-store" });
-          if (!res.ok) throw new Error(`HTTP ${res.status} (${url})`);
-          const data = await res.json();
-          datasets.hsbio = Array.isArray(data.constituents) ? data.constituents : [];
-          hsbioMeta = {
-            index_name: data.index_name || "HSBIO",
-            as_of: data.as_of || "—",
-            source: url
-          };
-          render();
-          return;
-        } catch (err) {
-          lastErr = err;
-        }
+    async function init() {
+      for (const u of ["./hsbio_constituents.json", "../hsbio_constituents.json"]) {
+        try { const r = await fetch(u, { cache: "no-store" }); if (r.ok) { const j = await r.json(); datasets.hsbio = j.constituents || []; break; } } catch {}
       }
-      hsbioMeta.source = `讀取失敗（${lastErr ? lastErr.message : "未知錯誤"}）`;
+      for (const u of ["./sw_stage_data.json", "../sw_stage_data.json"]) {
+        try { const r = await fetch(u, { cache: "no-store" }); if (r.ok) { swData = await r.json(); break; } } catch {}
+      }
       render();
     }
 
-    tabButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeTab = btn.dataset.tab;
-        tabButtons.forEach(b => {
-          const active = b === btn;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
-        render();
-      });
+    document.getElementById("exportCsv").addEventListener("click", () => {
+      const list = getRows();
+      const lines = ["code_5,name,sector,close,stage_label,sma30,slope_pct,dist_pct,signal,weight_pct"];
+      for (const c of list) {
+        lines.push([c.code_5,c.name,c.sector,c.close??"",c.stage_label??"",c.sma30??"",c.slope_pct??"",c.dist_pct??"",c.signal??"",c.weight_pct??""]
+          .map(v => `"${String(v).replaceAll('"','""')}"`).join(","));
+      }
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${activeTab}_sw_stage.csv`; a.click();
     });
 
-    searchEl.addEventListener("input", render);
-    sortEl.addEventListener("change", render);
-    exportBtn.addEventListener("click", exportCsv);
-
-    loadHsbioJson();
+    tabButtons.forEach(btn => btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      tabButtons.forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    }));
+    [searchEl, stageFilterEl, sortEl].forEach(el => el.addEventListener("input", render));
+    init();
   </script>
 </body>
 </html>
