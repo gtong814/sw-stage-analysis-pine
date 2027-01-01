@@ -148,6 +148,7 @@ def main():
     hsbio = json.loads(hsbio_path.read_text(encoding="utf-8"))
     hsbio_tickers = [c["yf_ticker"] for c in hsbio.get("constituents", [])]
     all_tickers = sorted(set(hsbio_tickers + [to_yf_ticker(c) for c in ROBOTICS_CODES + INSURANCE_CODES]))
+    all_tickers = sorted(set(hsbio_tickers + [to_yf_ticker(c) for c in ROBOTICS_CODES + INSURANCE_CODES + TRANSPORT_CODES]))
 
     results = {}
     for t in all_tickers:
